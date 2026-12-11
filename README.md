@@ -4,7 +4,7 @@
 
 ## Fonctionnalités et fichiers
 
-`index.php` reçoit les fichiers, affiche la liste et supprime après confirmation. `file.php` sert un fichier par identifiant contrôlé ; il génère les miniatures d’images et les téléchargements. `storage.php` lit et modifie `storage/metadata.json` avec verrouillage. `storage/.htaccess` interdit l’accès HTTP direct au dossier sous Apache ; `.gitkeep` conserve le dossier dans Git. `common.php` gère CSRF et session distincte. `assets/style.css` contient l’interface.
+`index.php` reçoit les fichiers, affiche la liste et supprime après confirmation. `file.php` sert un fichier par identifiant contrôlé, pour l’aperçu des images et le téléchargement. Les images sont affichées en miniature par CSS. `storage.php` lit et modifie `storage/metadata.json` avec verrouillage. `storage/.htaccess` interdit l’accès HTTP direct au dossier sous Apache ; `.gitkeep` conserve le dossier dans Git. `common.php` gère CSRF et session distincte. `assets/style.css` contient l’interface.
 
 Les fichiers envoyés et `metadata.json` sont ignorés par Git. Sous Apache/XAMPP, la règle `.htaccess` fonctionne si `AllowOverride` autorise les directives du dossier (configuration XAMPP usuelle). Vérifier que `storage` est accessible en écriture par Apache. Ne pas publier ce TP sous un serveur qui ignore `.htaccess` sans règle de refus équivalente.
 
