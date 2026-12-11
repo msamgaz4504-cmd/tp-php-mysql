@@ -53,7 +53,7 @@ function page_start(string $title, string $description, int $active): void
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= h($title) ?> · PHP Lab</title><link rel="stylesheet" href="assets/style.css"></head>
 <body><div class="app-shell">
-<aside class="sidebar"><a class="brand" href="index.php"><span class="brand-mark">P</span><span>PHP Lab<small>Atelier <?= sprintf('%02d', $active) ?></small></span></a>
+<aside class="sidebar"><a class="brand" href="index.php"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true" focusable="false"><rect width="34" height="34" rx="9" fill="#2563eb"/><path d="m13 11-5 6 5 6m8-12 5 6-5 6m-2-15-4 18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>PHP Lab<small>Atelier <?= sprintf('%02d', $active) ?></small></span></a>
 <nav aria-label="Navigation de l’atelier"><a class="nav-link active" aria-current="page" href="index.php"><span class="nav-number"><?= sprintf('%02d', $active) ?></span><?= h($numbers[$active - 1] ?? $title) ?></a><a class="nav-link" href="README.md">Guide du TP</a></nav>
 <div class="sidebar-foot">PHP 8.2 · <?= in_array($active, [1, 3, 5], true) ? 'MySQL / MariaDB' : 'Sans base de données' ?></div></aside>
 <div class="main-wrap"><header class="topbar"><a class="mobile-brand" href="index.php">PHP Lab</a><span>Travaux pratiques · <?= sprintf('%02d', $active) ?></span></header>

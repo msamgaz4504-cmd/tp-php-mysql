@@ -14,6 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     require_csrf();
     $action = (string)($_POST['action'] ?? '');
     $id = filter_var($_POST['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) ?: 0;
+    if ($action === 'save' && isset($_POST['id']) && $_POST['id'] !== '' && !$id) $errors['nom'] = 'Identifiant invalide.';
     if ($error === null && $action === 'delete' && $id) {
         try {
             $stmt = $pdo->prepare('DELETE FROM etudiants WHERE id = ?');
@@ -24,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     if ($action === 'save') {
         $mode = $id ? 'edit' : 'create';
-        foreach ($values as $key => $_) $values[$key] = trim((string)($_POST[$key] ?? ''));
+        foreach ($values as $key => $_) $values[$key] = is_string($_POST[$key] ?? null) ? trim($_POST[$key]) : '';
         if ($values['nom'] === '' || mb_strlen($values['nom']) > 100) $errors['nom'] = 'Saisissez un nom de 1 à 100 caractères.';
         if (!filter_var($values['email'], FILTER_VALIDATE_EMAIL) || mb_strlen($values['email']) > 190) $errors['email'] = 'Saisissez une adresse e-mail valide (190 caractères maximum).';
         if ($values['filiere'] === '' || mb_strlen($values['filiere']) > 100) $errors['filiere'] = 'Saisissez une filière de 1 à 100 caractères.';
@@ -71,7 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         } else $error = 'Identifiant invalide.';
     }
 }
-$search = trim((string)($_GET['q'] ?? ''));
+$search = is_string($_GET['q'] ?? null) ? mb_substr(trim($_GET['q']), 0, 190) : '';
 $students = [];
 if ($mode === 'list' && $error === null) {
     try {
