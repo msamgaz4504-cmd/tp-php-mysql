@@ -91,7 +91,7 @@ if ($flash): ?><div class="notice success" role="status"><?= h($flash) ?></div><
 if ($error): ?><div class="notice error" role="alert"><?= h($error) ?></div><?php endif;
 if ($mode !== 'list'): ?>
 <section class="panel card-narrow"><div class="panel-head"><h2><?= $mode === 'edit' ? 'Modifier un étudiant' : 'Ajouter un étudiant' ?></h2></div><div class="panel-body">
-<form method="post" action="index.php" novalidate><input type="hidden" name="csrf" value="<?= h(csrf_token()) ?>"><input type="hidden" name="action" value="save"><input type="hidden" name="id" value="<?= $id ?>">
+<form method="post" action="index.php" novalidate><input type="hidden" name="csrf" value="<?= h(csrf_token()) ?>"><input type="hidden" name="action" value="save"><input type="hidden" name="id" value="<?= $id ?: '' ?>">
 <div class="field"><label for="nom">Nom</label><input id="nom" name="nom" maxlength="100" required value="<?= h($values['nom']) ?>" <?= isset($errors['nom']) ? 'aria-invalid="true"' : '' ?>><?php if (isset($errors['nom'])): ?><p class="field-error"><?= h($errors['nom']) ?></p><?php endif; ?></div>
 <div class="field"><label for="email">E-mail</label><input id="email" type="email" name="email" maxlength="190" required value="<?= h($values['email']) ?>" <?= isset($errors['email']) ? 'aria-invalid="true"' : '' ?>><?php if (isset($errors['email'])): ?><p class="field-error"><?= h($errors['email']) ?></p><?php endif; ?></div>
 <div class="field"><label for="filiere">Filière</label><input id="filiere" name="filiere" maxlength="100" required value="<?= h($values['filiere']) ?>" <?= isset($errors['filiere']) ? 'aria-invalid="true"' : '' ?>><?php if (isset($errors['filiere'])): ?><p class="field-error"><?= h($errors['filiere']) ?></p><?php endif; ?></div>
