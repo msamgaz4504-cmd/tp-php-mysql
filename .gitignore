@@ -1,0 +1,8 @@
+/_stage/
+/config.php
+/storage/*
+!/storage/.htaccess
+!/storage/.gitkeep
+*.log
+.DS_Store
+Thumbs.db
