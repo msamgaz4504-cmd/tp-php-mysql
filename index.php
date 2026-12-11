@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $confirmation = is_string($_POST['confirmation'] ?? null) ? $_POST['confirmation'] : '';
     if (mb_strlen($values['nom']) < 2 || mb_strlen($values['nom']) > 100) $errors['nom'] = 'Le nom doit contenir entre 2 et 100 caractères.';
     if (!filter_var($values['email'], FILTER_VALIDATE_EMAIL) || mb_strlen($values['email']) > 190) $errors['email'] = 'Saisissez une adresse e-mail valide.';
-    if (strlen($password) < 8 || !preg_match('/[a-zA-Z]/', $password) || !preg_match('/[0-9]/', $password)) $errors['password'] = 'Au moins 8 caractères, avec une lettre et un chiffre.';
+    if (mb_strlen($password) < 8 || !preg_match('/[a-zA-Z]/', $password) || !preg_match('/[0-9]/', $password)) $errors['password'] = 'Au moins 8 caractères, avec une lettre et un chiffre.';
     if ($confirmation !== $password) $errors['confirmation'] = 'Les mots de passe ne correspondent pas.';
     if (!$accepted) $errors['conditions'] = 'Vous devez accepter les conditions de cette démonstration.';
     if (!$errors) {
